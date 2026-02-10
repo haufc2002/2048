@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  color: #0f172a;
+  background: #e0f2fe;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #dbeafe, #bfdbfe, #ddd6fe);
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.weather-container {
+  width: min(960px, 100%);
+  border-radius: 20px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 20px 45px rgba(30, 64, 175, 0.16);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2vw + 1rem, 2.2rem);
+}
+
+.header p {
+  margin: 8px 0 0;
+  color: #334155;
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.search-form input,
+.search-form button {
+  font: inherit;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.search-form input {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+}
+
+.search-form button {
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.error-box {
+  margin-top: 14px;
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.current-card {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.current-card h2 {
+  margin: 0;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  opacity: 0.9;
+}
+
+.current-temp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.current-temp .icon {
+  font-size: 2rem;
+}
+
+.current-temp strong {
+  font-size: 2.3rem;
+}
+
+.metrics-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metrics-grid div {
+  border-radius: 14px;
+  padding: 12px;
+  background: #eff6ff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metrics-grid span {
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.metrics-grid strong {
+  font-size: 1.1rem;
+}
+
+h3 {
+  margin: 20px 0 10px;
+}
+
+.hourly-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  gap: 8px;
+}
+
+.hour-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  display: grid;
+  gap: 6px;
+}
+
+.daily-list {
+  display: grid;
+  gap: 8px;
+}
+
+.day-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 160px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (max-width: 780px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .day-item {
+    grid-template-columns: 1fr;
+  }
+
+  .current-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+}
